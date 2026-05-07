@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TraverseHelp - My Projects</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/my-graphs.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h4>📊 TraverseHelp</h4>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/new-dashboard">🏠 Dashboard</a></li>
+                <li><a class="active" href="/my-graphs">📁 My Projects</a></li>
+                <li><a href="/profile">👤 Profile</a></li>
+                <li><a class="logout" href="#">🚪 Logout</a></li>
+            </ul>
+        </div>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <h2>My Projects</h2>
+            </div>
+
+            <div class="graphs-container">
+                <div class="graphs-grid" id="graphsGrid">
+                    <!-- Projects will be loaded here dynamically -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/my-graphs.js') }}"></script>
+</body>
+</html> 

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TraverseHelp - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h4>📊 TraverseHelp</h4>
+            </div>
+            <ul class="nav-links">
+                <li><a class="active" href="/new-dashboard">🏠 Dashboard</a></li>
+                <li><a href="/my-graphs">📁 My Projects</a></li>
+                <li><a href="/profile">👤 Profile</a></li>
+                <li><a class="logout" href="#">🚪 Logout</a></li>
+            </ul>
+        </div>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <h2 id="userInfo">Welcome back, User!</h2>
+                <a href="/graph-visualizer" class="create-graph-btn">➕ Create New Graph</a>
+            </div>
+
+            <!-- Recent Projects -->
+            <section class="card">
+                <h3>Recent Projects</h3>
+                <div class="graph-grid">
+                    <!-- Will be dynamically filled -->
+                </div>
+            </section>
+
+            <!-- Stats -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <h5>Total Projects</h5>
+                    <h3 id="totalGraphs">0</h3>
+                </div>
+                <div class="stat-card">
+                    <h5>Tasks Completed</h5>
+                    <h3 id="algorithmsRun">0</h3>
+                </div>
+                <div class="stat-card">
+                    <h5>Member Since</h5>
+                    <h3 id="memberSince">2024</h3>
+                </div>
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="card">
+                <h3>Recent Activity</h3>
+                <ul class="activity-list">
+                    <!-- Will be dynamically filled -->
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/new-dashboard.js') }}"></script>
+</body>
+</html>

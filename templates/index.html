@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TraverseHelp - Graph Algorithm Visualizer</title>
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --dark: #2d3436;
+            --light: #f5f6fa;
+            --accent: #00cec9;
+            --danger: #d63031;
+            --success: #00b894;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        /* Navbar Styles */
+        nav {
+            background-color: var(--primary);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-placeholder {
+            width: 40px;
+            height: 40px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+        
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-login:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .btn-register {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .btn-register:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            margin-top: 70px;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn-hero {
+            background-color: white;
+            color: var(--primary);
+            font-size: 1.1rem;
+            padding: 0.8rem 2rem;
+        }
+        
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            width: 50%;
+            max-width: 700px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Demo Section */
+        .demo {
+            padding: 5rem 5%;
+            background-color: var(--light);
+            text-align: center;
+        }
+        
+        .demo-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .graph-placeholder {
+            width: 100%;
+            height: 400px;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .graph-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .node {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s ease;
+        }
+        
+        .edge {
+            position: absolute;
+            height: 3px;
+            background-color: var(--secondary);
+            transform-origin: left center;
+            z-index: 1;
+        }
+        
+        .visited {
+            background-color: var(--success);
+        }
+        
+        .path {
+            background-color: var(--danger);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .algorithm-selector {
+            padding: 0.8rem;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            min-width: 200px;
+        }
+        
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 5%;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-about h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        .footer-about p {
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+        
+        .footer-contact h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate {
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 5rem;
+                height: auto;
+                padding-bottom: 3rem;
+            }
+            
+            .hero-content {
+                margin-bottom: 3rem;
+            }
+            
+            .hero-image {
+                position: relative;
+                right: auto;
+                width: 100%;
+                margin-top: 2rem;
+            }
+            
+            nav {
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">
+            <div class="logo-placeholder">TH</div>
+            <div class="logo-text">TraverseHelp</div>
+        </div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#demo">Demo</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="auth-buttons">
+            <a href="{{ url_for('login_page') }}" class="btn btn-login">Login</a>
+            <a href="{{ url_for('register_page') }}" class="btn btn-register">Register</a>
+        </div>
+        
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="animate">Visualize Graph Algorithms with Ease</h1>
+            <p class="animate delay-1">TraverseHelp helps you understand complex graph algorithms through interactive visualizations. See how DFS, BFS, Dijkstra's, and more work in real-time with beautiful animations.</p>
+            <a href="{{ url_for('login_page') }}" class="btn btn-hero animate delay-2">Get Started</a>
+        </div>
+        <img src="../static/images/tra.jpg" alt="Graph Visualization" class="hero-image">
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Key Features</h2>
+        <div class="features-grid">
+            <div class="feature-card animate">
+                <div class="feature-icon">🧭</div>
+                <h3>Interactive Visualizations</h3>
+                <p>Watch algorithms like DFS and BFS unfold with color-coded animations that highlight visited nodes and paths.</p>
+            </div>
+            <div class="feature-card animate delay-1">
+                <div class="feature-icon">⚙️</div>
+                <h3>Multiple Algorithms</h3>
+                <p>Explore various algorithms including Dijkstra's, Prim's, Kruskal's with detailed step-by-step visualizations.</p>
+            </div>
+            <div class="feature-card animate delay-2">
+                <div class="feature-icon">⏱️</div>
+                <h3>Speed Control</h3>
+                <p>Adjust visualization speed to understand each step clearly or see the full process at a glance.</p>
+            </div>
+            <div class="feature-card animate delay-3">
+                <div class="feature-icon">📊</div>
+                <h3>Graph Customization</h3>
+                <p>Create directed or undirected graphs, add weights, and customize nodes to match your needs.</p>
+            </div>
+            <div class="feature-card animate delay-1">
+                <div class="feature-icon">💾</div>
+                <h3>Save & Load</h3>
+                <p>Save your graph configurations and load them later for continued learning or sharing.</p>
+            </div>
+            <div class="feature-card animate delay-2">
+                <div class="feature-icon">🔒</div>
+                <h3>User Accounts</h3>
+                <p>Create an account to save your progress and access your saved graphs from anywhere.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Demo Section -->
+    <section class="demo" id="demo">
+        <h2 class="section-title">Live Demo</h2>
+        <div class="demo-container">
+            <p>Try our interactive graph algorithm visualizer. Select an algorithm and watch it work!</p>
+            
+            <div class="graph-placeholder">
+                <div class="graph-animation" id="graphAnimation">
+                    <!-- Nodes and edges will be added by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="controls">
+                <select class="algorithm-selector" id="algorithmSelector">
+                    <option value="bfs">Breadth-First Search (BFS)</option>
+                    <option value="dfs">Depth-First Search (DFS)</option>
+                    <option value="dijkstra">Dijkstra's Algorithm</option>
+                    <option value="prim">Prim's Algorithm</option>
+                    <option value="kruskal">Kruskal's Algorithm</option>
+                </select>
+                
+                <div class="speed-control">
+                    <span>Speed:</span>
+                    <input type="range" id="speedControl" min="1" max="10" value="5">
+                </div>
+                
+                <button class="btn" id="visualizeBtn" style="background-color: var(--primary); color: white;">Visualize</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="about">
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>About TraverseHelp</h3>
+                <p>TraverseHelp is an educational tool designed to make graph algorithms more accessible through interactive visualizations. Our mission is to help students and developers understand complex algorithms in an intuitive way.</p>
+            </div>
+            <footer id="contact"></footer>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span>contact@traversehelp.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 TraverseHelp. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="js/back.js"></script>
+    
+    <script>
+        
+        // Demo Graph Animation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create a sample graph
+            const graphAnimation = document.getElementById('graphAnimation');
+            const nodes = [];
+            const edges = [];
+            
+            // Positions for 5 nodes in a circle
+            const centerX = graphAnimation.offsetWidth / 2;
+            const centerY = graphAnimation.offsetHeight / 2;
+            const radius = 150;
+            
+            // Create nodes
+            for (let i = 0; i < 5; i++) {
+                const angle = (i * (2 * Math.PI / 5)) - Math.PI/2;
+                const x = centerX + radius * Math.cos(angle);
+                const y = centerY + radius * Math.sin(angle);
+                
+                const node = document.createElement('div');
+                node.className = 'node';
+                node.textContent = i + 1;
+                node.style.left = `${x}px`;
+                node.style.top = `${y}px`;
+                node.dataset.id = i + 1;
+                graphAnimation.appendChild(node);
+                nodes.push(node);
+            }
+            
+            // Create edges
+            const connections = [
+                [1, 2], [1, 3], [2, 4], [3, 4], [4, 5], [5, 1]
+            ];
+            
+            connections.forEach(conn => {
+                const fromNode = nodes.find(n => n.dataset.id == conn[0]);
+                const toNode = nodes.find(n => n.dataset.id == conn[1]);
+                
+                if (fromNode && toNode) {
+                    const fromRect = fromNode.getBoundingClientRect();
+                    const toRect = toNode.getBoundingClientRect();
+                    
+                    const fromX = fromRect.left + fromRect.width/2 - graphAnimation.getBoundingClientRect().left;
+                    const fromY = fromRect.top + fromRect.height/2 - graphAnimation.getBoundingClientRect().top;
+                    const toX = toRect.left + toRect.width/2 - graphAnimation.getBoundingClientRect().left;
+                    const toY = toRect.top + toRect.height/2 - graphAnimation.getBoundingClientRect().top;
+                    
+                    const length = Math.sqrt(Math.pow(toX - fromX, 2) + Math.pow(toY - fromY, 2));
+                    const angle = Math.atan2(toY - fromY, toX - fromX) * 180 / Math.PI;
+                    
+                    const edge = document.createElement('div');
+                    edge.className = 'edge';
+                    edge.style.width = `${length}px`;
+                    edge.style.left = `${fromX}px`;
+                    edge.style.top = `${fromY}px`;
+                    edge.style.transform = `rotate(${angle}deg)`;
+                    graphAnimation.appendChild(edge);
+                    edges.push(edge);
+                }
+            });
+            
+            // Visualize button click handler
+            document.getElementById('visualizeBtn').addEventListener('click', function() {
+                const algorithm = document.getElementById('algorithmSelector').value;
+                visualizeAlgorithm(algorithm);
+            });
+            
+            function visualizeAlgorithm(algorithm) {
+                // Reset all nodes and edges
+                nodes.forEach(node => {
+                    node.classList.remove('visited', 'path');
+                });
+                
+                edges.forEach(edge => {
+                    edge.classList.remove('visited', 'path');
+                });
+                
+                // Get speed value (inverse for delay)
+                const speed = 11 - document.getElementById('speedControl').value;
+                const delay = speed * 100;
+                
+                // Simple visualization based on selected algorithm
+                switch(algorithm) {
+                    case 'bfs':
+                        visualizeBFS(delay);
+                        break;
+                    case 'dfs':
+                        visualizeDFS(delay);
+                        break;
+                    case 'dijkstra':
+                        visualizeDijkstra(delay);
+                        break;
+                    case 'prim':
+                        visualizePrim(delay);
+                        break;
+                    case 'kruskal':
+                        visualizeKruskal(delay);
+                        break;
+                }
+            }
+            
+            function visualizeBFS(delay) {
+                // Simple BFS visualization
+                const queue = [nodes[0]];
+                const visited = new Set();
+                visited.add(nodes[0].dataset.id);
+                
+                let i = 0;
+                const interval = setInterval(() => {
+                    if (i >= queue.length) {
+                        clearInterval(interval);
+                        return;
+                    }
+                    
+                    const current = queue[i];
+                    current.classList.add('visited');
+                    
+                    // Find connected nodes
+                    const connectedNodes = [];
+                    connections.forEach(conn => {
+                        if (conn[0] == current.dataset.id && !visited.has(conn[1])) {
+                            connectedNodes.push(conn[1]);
+                            visited.add(conn[1]);
+                        } else if (conn[1] == current.dataset.id && !visited.has(conn[0])) {
+                            connectedNodes.push(conn[0]);
+                            visited.add(conn[0]);
+                        }
+                    });
+                    
+                    // Add to queue and highlight edges
+                    connectedNodes.forEach(nodeId => {
+                        const node = nodes.find(n => n.dataset.id == nodeId);
+                        if (node) {
+                            queue.push(node);
+                            
+                            // Highlight edge
+                            const edge = findEdge(current.dataset.id, nodeId);
+                            if (edge) {
+                                setTimeout(() => {
+                                    edge.classList.add('visited');
+                                }, delay/2);
+                            }
+                        }
+                    });
+                    
+                    i++;
+                }, delay);
+            }
+            
+            function visualizeDFS(delay) {
+                // Simple DFS visualization
+                const stack = [nodes[0]];
+                const visited = new Set();
+                visited.add(nodes[0].dataset.id);
+                
+                let i = 0;
+                const interval = setInterval(() => {
+                    if (i >= stack.length) {
+                        clearInterval(interval);
+                        return;
+                    }
+                    
+                    const current = stack[i];
+                    current.classList.add('visited');
+                    
+                    // Find first unconnected node
+                    let nextNodeId = null;
+                    for (let conn of connections) {
+                        if (conn[0] == current.dataset.id && !visited.has(conn[1])) {
+                            nextNodeId = conn[1];
+                            break;
+                        } else if (conn[1] == current.dataset.id && !visited.has(conn[0])) {
+                            nextNodeId = conn[0];
+                            break;
+                        }
+                    }
+                    
+                    if (nextNodeId) {
+                        const node = nodes.find(n => n.dataset.id == nextNodeId);
+                        if (node) {
+                            stack.push(node);
+                            visited.add(nextNodeId);
+                            
+                            // Highlight edge
+                            const edge = findEdge(current.dataset.id, nextNodeId);
+                            if (edge) {
+                                setTimeout(() => {
+                                    edge.classList.add('visited');
+                                }, delay/2);
+                            }
+                        }
+                    }
+                    
+                    i++;
+                }, delay);
+            }
+            
+            function visualizeDijkstra(delay) {
+                // Simple Dijkstra's visualization (just shows visiting order)
+                nodes.forEach((node, index) => {
+                    setTimeout(() => {
+                        node.classList.add('visited');
+                    }, index * delay);
+                });
+            }
+            
+            function visualizePrim(delay) {
+                // Simple Prim's visualization (just shows edges being selected)
+                edges.forEach((edge, index) => {
+                    setTimeout(() => {
+                        edge.classList.add('path');
+                    }, index * delay);
+                });
+            }
+            
+            function visualizeKruskal(delay) {
+                // Simple Kruskal's visualization
+                edges.forEach((edge, index) => {
+                    setTimeout(() => {
+                        edge.classList.add('visited');
+                    }, index * delay/2);
+                    
+                    setTimeout(() => {
+                        if (index % 2 === 0) { // Just for demo, not actual algorithm
+                            edge.classList.remove('visited');
+                            edge.classList.add('path');
+                        }
+                    }, index * delay/2 + delay*2);
+                });
+            }
+            
+            function findEdge(fromId, toId) {
+                for (let i = 0; i < connections.length; i++) {
+                    const conn = connections[i];
+                    if ((conn[0] == fromId && conn[1] == toId) || 
+                        (conn[0] == toId && conn[1] == fromId)) {
+                        return edges[i];
+                    }
+                }
+                return null;
+            }
+            
+            // Scroll animations
+            const animateElements = document.querySelectorAll('.animate');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animateElements.forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

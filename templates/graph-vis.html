@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TraverseHelp - Graph Algorithm Visualizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        
+        .header {
+            background-color: #4285f4;
+            color: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .back-btn {
+            background-color: white;
+            color: #4285f4;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background-color: #f0f0f0;
+            transform: translateX(-2px);
+        }
+
+        .back-btn:active {
+            transform: translateX(0);
+        }
+        
+        .content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            padding: 15px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+        
+        .graph-container {
+            flex: 1;
+            position: relative;
+            background-color: white;
+            margin: 10px;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        #graph-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        
+        .panel {
+            margin-bottom: 20px;
+        }
+        
+        .panel-title {
+            font-weight: 500;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        button {
+            background-color: #4285f4;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #3367d6;
+        }
+        
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .algorithm-btn {
+            width: 100%;
+            text-align: left;
+            margin: 3px 0;
+        }
+        
+        .result-panel {
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+            min-height: 100px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        
+        .node-input {
+            display: flex;
+            margin: 10px 0;
+        }
+        
+        .node-input input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-right: 5px;
+        }
+        
+        .mode-indicator {
+            padding: 8px;
+            background-color: #e8f0fe;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #4285f4;
+        }
+        
+        .status-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #333;
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .animation-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .speed-control label {
+            font-size: 14px;
+        }
+
+        #speed-slider {
+            flex-grow: 1;
+        }
+
+        #speed-value {
+            width: 30px;
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .animation-progress {
+            margin-top: 10px;
+        }
+
+        #progress-bar {
+            width: 100%;
+            height: 6px;
+            background-color: #eee;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        #progress-fill {
+            height: 100%;
+            background-color: #4285f4;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .control-buttons button {
+            flex: 1;
+        }
+
+        /* Graph Load Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: relative;
+            background-color: white;
+            margin: 10% auto;
+            padding: 20px;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #333;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            padding: 0;
+            margin: 0;
+        }
+
+        .graph-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .graph-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .graph-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .graph-item-info {
+            flex: 1;
+        }
+
+        .graph-item-name {
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .graph-item-date {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .load-graph-btn {
+            background-color: #4285f4;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .load-graph-btn:hover {
+            background-color: #3367d6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>TraverseHelp - Graph Algorithm Visualizer</h1>
+            <a href="/new-dashboard" class="back-btn">
+                <span>←</span> Back to Dashboard
+            </a>
+        </div>
+        <div class="content">
+            <div class="sidebar">
+                <div class="panel">
+                    <div class="panel-title">Graph Controls</div>
+                    <button id="add-node-btn">Add Node Mode</button>
+                    <button id="add-edge-btn">Add Edge Mode</button>
+                    <button id="move-node-btn">Move Node Mode</button>
+                    <button id="undo-btn">Undo Last Action</button>
+                    <button id="clear-btn">Clear Graph</button>
+                    <button id="save-btn">Save Graph</button>
+                    <button id="load-btn">Load Graph</button>
+                    <div class="mode-indicator" id="mode-indicator">Current Mode: None</div>
+                </div>
+                
+                <div class="panel">
+                    <div class="panel-title">Algorithms</div>
+                    <button class="algorithm-btn" id="dfs-btn">Depth-First Search (DFS)</button>
+                    <button class="algorithm-btn" id="bfs-btn">Breadth-First Search (BFS)</button>
+                    <button class="algorithm-btn" id="dijkstra-btn">Dijkstra's Shortest Path</button>
+                    <button class="algorithm-btn" id="prim-btn">Prim's Minimum Spanning Tree</button>
+                    <button class="algorithm-btn" id="kruskal-btn">Kruskal's Minimum Spanning Tree</button>
+                    <button class="algorithm-btn" id="ucs-btn">Uniform Cost Search</button>
+                    
+                    <div id="node-selection" style="display: none; margin-top: 10px;">
+                        <div class="node-input">
+                            <input type="text" id="start-node-input" placeholder="Start Node ID">
+                        </div>
+                        <div class="node-input" id="end-node-container">
+                            <input type="text" id="end-node-input" placeholder="End Node ID">
+                        </div>
+                        <button id="run-algorithm-btn">Run Algorithm</button>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <div class="panel-title">Animation Controls</div>
+                    <div class="animation-controls">
+                        <div class="control-buttons">
+                            <button id="play-pause-btn" disabled>▶️ Play</button>
+                            <button id="step-btn" disabled>⏭️ Step</button>
+                            <button id="reset-btn" disabled>🔄 Reset</button>
+                        </div>
+                        <div class="speed-control">
+                            <label for="speed-slider">Speed:</label>
+                            <input type="range" id="speed-slider" min="0.1" max="5" step="0.1" value="1">
+                            <span id="speed-value">1x</span>
+                        </div>
+                        <div class="animation-progress">
+                            <div id="progress-bar">
+                                <div id="progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <div class="panel-title">Results</div>
+                    <div class="result-panel" id="result-panel">
+                        No algorithm executed yet.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="graph-container">
+                <canvas id="graph-canvas"></canvas>
+                <div class="status-bar" id="status-bar">
+                    Ready. Click "Add Node Mode" to start building your graph.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graph Load Modal -->
+    <div id="load-graph-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Load Graph</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="graph-list" id="graph-list">
+                <!-- Graph items will be added here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/graph.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/algorithms/dfs.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/algorithms/bfs.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/algorithms/dijkstra.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/algorithms/prims.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/algorithms/krushkals.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/algorithms/ucs.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
